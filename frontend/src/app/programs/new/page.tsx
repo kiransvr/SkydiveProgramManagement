@@ -13,7 +13,7 @@ export default function NewProgramPage() {
   const [endDate, setEndDate] = useState("");
   const [participants, setParticipants] = useState("");
 
-  function saveProgram(event: React.FormEvent<HTMLFormElement>) {
+  async function saveProgram(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (endDate < startDate) {
@@ -21,37 +21,40 @@ export default function NewProgramPage() {
       return;
     }
 
-    const programs = JSON.parse(
-      localStorage.getItem("skydive_programs") || "[]"
-    );
+    try {
+      const response = await fetch("http://localhost:3001/api/programs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          client,
+          country,
+          location,
+          startDate,
+          endDate,
+          participants: Number(participants),
+          status: "Draft",
+        }),
+      });
 
-    const program = {
-      id: `SKY-${new Date().getFullYear()}-${String(programs.length + 1).padStart(3, "0")}`,
-      name,
-      client,
-      country,
-      location,
-      startDate,
-      endDate,
-      participants,
-      status: "Draft",
-      createdAt: new Date().toISOString(),
-    };
+      if (!response.ok) {
+        throw new Error("Unable to save program.");
+      }
 
-    localStorage.setItem(
-      "skydive_programs",
-      JSON.stringify([...programs, program])
-    );
-
-    alert("Program created successfully!");
-    window.location.href = "/";
+      alert("Program created successfully!");
+      window.location.href = "/";
+    } catch (error) {
+      console.error("Program creation error:", error);
+      alert("Could not save the program. Please check the backend.");
+    }
   }
-
   return (
     <main className="min-h-screen bg-slate-100 p-6 md:p-10">
       <div className="mx-auto max-w-4xl">
         <Link href="/" className="text-blue-600 hover:underline">
-          ← Back to Dashboard
+          â† Back to Dashboard
         </Link>
 
         <h1 className="mb-2 mt-6 text-3xl font-bold text-slate-900">

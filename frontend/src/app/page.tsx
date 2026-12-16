@@ -19,13 +19,46 @@ type Program = {
 export default function Home() {
   const [programs, setPrograms] = useState<Program[]>([]);
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
-  useEffect(() => {
-    const saved = JSON.parse(
-      localStorage.getItem("skydive_programs") || "[]"
-    );
-    setPrograms(saved);
-  }, []);
+
+useEffect(() => {
+  const controller = new AbortController();
+
+  async function loadPrograms() {
+    try {
+      const response = await fetch(
+        "http://localhost:3001/api/programs",
+        { signal: controller.signal }
+      );
+
+      if (!response.ok) {
+        throw new Error("Unable to load programs from the database.");
+      }
+
+      const data: Program[] = await response.json();
+      setPrograms(data);
+      setLoadError("");
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        return;
+      }
+
+      console.error("Dashboard loading error:", error);
+      setLoadError("Could not load programs. Please check the backend.");
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+    }
+  }
+
+  loadPrograms();
+
+  return () => controller.abort();
+}, []);
+
 
   const filteredPrograms = programs.filter((program) =>
     `${program.name} ${program.client} ${program.location}`
@@ -184,9 +217,16 @@ export default function Home() {
                           <td className="px-5 py-4 font-medium text-blue-600">
                             {program.id}
                           </td>
-                          <td className="px-5 py-4 font-semibold">
-                            {program.name}
-                          </td>
+                        <td className="px-5 py-4 font-semibold">
+  <Link
+    href={`/programs/${program.id}`}
+    className="text-blue-600 hover:underline"
+  >
+    {program.name}
+  </Link>
+</td>
+
+
                           <td className="px-5 py-4">{program.client}</td>
                           <td className="px-5 py-4">
                             {program.location}, {program.country}

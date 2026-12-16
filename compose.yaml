@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: skydive-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: skydive_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: skydive_spms
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - skydive_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skydive_app -d skydive_spms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  skydive_postgres_data:

@@ -1,0 +1,29 @@
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Build files
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Private uploaded documents
+uploads/
+storage/
+
+# Operating system
+.DS_Store
+Thumbs.db
