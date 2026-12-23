@@ -1,3 +1,4 @@
+
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -8,7 +9,7 @@ import {
 } from 'typeorm';
 
 import type { Relation } from 'typeorm';
-import { Participant } from '../../../participants/entities/participant.entity.js';
+import { ProgramRegistration } from '../../../program-registrations/entities/program-registration.entity.js';
 
 @Entity('programs')
 export class Program {
@@ -39,8 +40,11 @@ export class Program {
   @Column({ length: 50, default: 'Draft' })
   status: string;
 
-  @OneToMany(() => Participant, (participant) => participant.program)
-  participantRecords: Relation<Participant[]>;
+  @OneToMany(
+    () => ProgramRegistration,
+    (registration) => registration.program,
+  )
+  registrations: Relation<ProgramRegistration[]>;
 
   @CreateDateColumn()
   createdAt: Date;

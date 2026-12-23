@@ -1,5 +1,5 @@
-
 import { NestFactory } from '@nestjs/core';
+import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
@@ -7,8 +7,11 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api');
 
+  app.use(cookieParser());
+
   app.enableCors({
     origin: 'http://localhost:3000',
+    credentials: true,
   });
 
   await app.listen(3001);

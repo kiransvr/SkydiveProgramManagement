@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
@@ -130,10 +130,20 @@ useEffect(() => {
                 Welcome to Skydive Program Management
               </p>
             </div>
-            <div className="text-right">
-              <p className="text-sm font-semibold">Administrator</p>
-              <p className="text-xs text-slate-500">System Admin</p>
-            </div>
+      <div className="flex items-center gap-4">
+  <span className="text-sm text-slate-600">Administrator</span>
+  <button
+    type="button"
+    onClick={() => {
+      sessionStorage.removeItem("spms_access_token");
+      sessionStorage.removeItem("spms_user");
+      window.location.href = "/login";
+    }}
+    className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
+  >
+    Sign Out
+  </button>
+</div>
           </header>
 
           <div className="p-6 lg:p-8">
@@ -232,7 +242,7 @@ useEffect(() => {
                             {program.location}, {program.country}
                           </td>
                           <td className="px-5 py-4">
-                            {program.startDate} – {program.endDate}
+                            {program.startDate} â€“ {program.endDate}
                           </td>
                           <td className="px-5 py-4">
                             <span className="rounded-full bg-slate-100 px-3 py-1 text-xs">
@@ -248,7 +258,7 @@ useEffect(() => {
             </section>
 
             <p className="mt-8 text-center text-xs text-slate-400">
-              © 2026 Skydive Technologies and Consulting Pvt Ltd
+              Â© 2026 Skydive Technologies and Consulting Pvt Ltd
             </p>
           </div>
         </main>
@@ -256,3 +266,4 @@ useEffect(() => {
     </div>
   );
 }
+
